@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F5F6FB;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F0F1F8;
+  --border: #E2E4F0;
+  --text-primary: #14162B;
+  --text-secondary: #565B82;
+  --text-muted: #8388AC;
+  --accent-violet: #7C3AED;
+  --accent-pink: #DB2777;
+  --accent-cyan: #0EA5E9;
+}
+
+.dark {
+  --bg: #0A0B14;
+  --bg-elevated: #12131F;
+  --surface: #161827;
+  --surface-2: #1D1F33;
+  --border: #262A42;
+  --text-primary: #F3F4FA;
+  --text-secondary: #9A9FC0;
+  --text-muted: #6B7099;
+  --accent-violet: #8B5CF6;
+  --accent-pink: #EC4899;
+  --accent-cyan: #22D3EE;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Signature element: animated gradient rim-glow trace, echoes the
+   neon rim-lighting from the reference mood board. Used on active
+   nav items and on interactive card hover. */
+.rim-glow {
+  position: relative;
+  isolation: isolate;
+}
+.rim-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent-violet), var(--accent-pink), var(--accent-cyan));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.rim-glow:hover::before,
+.rim-glow.is-active::before {
+  opacity: 1;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-violet), var(--accent-pink), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-display {
+  font-family: 'Sora', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
